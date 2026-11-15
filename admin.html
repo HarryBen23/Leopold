@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Modifier le site — Excavation et Construction Paul</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<style>
+    :root {
+        --accent: #f5a800;
+        --accent-dark: #d99400;
+        --dark: #1b1e22;
+        --ink: #23262b;
+        --muted: #5a626d;
+        --line: #d9d9d4;
+        --bg-soft: #f4f4f1;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+        margin: 0;
+        background: var(--bg-soft);
+        color: var(--ink);
+        font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+    }
+    header {
+        background: var(--dark);
+        color: #fff;
+        padding: 18px 20px;
+        border-bottom: 5px solid var(--accent);
+    }
+    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    header h1 { margin: 0; font-size: 1.3rem; }
+    header a { color: var(--accent); font-weight: 700; text-decoration: none; }
+    header a:hover { text-decoration: underline; }
+    .header-tools { display: flex; align-items: center; gap: 18px; }
+    #logout { padding: 7px 12px; background: transparent; border-color: rgba(255, 255, 255, 0.5); color: #fff; }
+    #logout:hover { background: rgba(255, 255, 255, 0.12); }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    main { padding: 24px 20px 120px; }
+    .login { max-width: 420px; margin: 60px auto; padding: 0 20px; }
+    .login .card { border-top: 5px solid var(--accent); }
+    .login button { width: 100%; margin-top: 4px; }
+    #loginError { min-height: 1.4em; margin: 10px 0 0; color: #a12a2a; font-weight: 700; font-size: 0.93rem; }
+    .card {
+        margin-bottom: 20px;
+        padding: 22px;
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+    }
+    .card h2 { margin: 0 0 4px; font-size: 1.15rem; }
+    .card > p { margin: 0 0 16px; color: var(--muted); font-size: 0.93rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+    label { display: block; margin-bottom: 5px; font-size: 0.88rem; font-weight: 700; }
+    .hint { font-weight: 400; color: var(--muted); }
+    input, textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #c4c4be;
+        border-radius: 4px;
+        background: #fff;
+        color: var(--ink);
+        font: inherit;
+    }
+    textarea { resize: vertical; min-height: 96px; }
+    input:focus, textarea:focus {
+        outline: none;
+        border-color: var(--accent-dark);
+        box-shadow: 0 0 0 3px rgba(245, 168, 0, 0.3);
+    }
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    button {
+        padding: 10px 16px;
+        border: 1px solid #c4c4be;
+        border-radius: 4px;
+        background: #fff;
+        color: var(--ink);
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+    }
+    button:hover { background: var(--bg-soft); }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--dark); padding: 13px 26px; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .service-row {
+        display: grid;
+        grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1.6fr) auto;
+        gap: 10px;
+        align-items: center;
+        padding: 10px 0;
+        border-top: 1px solid var(--line);
+    }
+    .service-row:first-child { border-top: 0; }
+    .service-row .num { font-weight: 700; color: var(--accent-dark); text-align: center; }
+    .service-row .tools { display: flex; gap: 4px; }
+    .service-row .tools button { padding: 8px 10px; line-height: 1; }
+    .photo-row {
+        display: grid;
+        grid-template-columns: 160px minmax(0, 1fr);
+        gap: 16px;
+        align-items: center;
+        padding: 14px 0;
+        border-top: 1px solid var(--line);
+    }
+    .photo-row:first-of-type { border-top: 0; }
+    .photo-preview {
+        aspect-ratio: 4 / 3;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: var(--bg-soft) center / cover no-repeat;
+    }
+    .photo-row input[type="file"] { padding: 8px; }
+    .photo-remove { margin-top: 8px; font-weight: 400; font-size: 0.9rem; padding: 6px 12px; }
+    .savebar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 14px 20px;
+        background: #fff;
+        border-top: 1px solid var(--line);
+        box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+    }
+    .savebar .wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    #status { flex: 1 1 240px; font-size: 0.93rem; color: var(--muted); }
+    #status.ok { color: #2c5c3a; font-weight: 700; }
+    #status.err { color: #a12a2a; font-weight: 700; }
+    @media (max-width: 640px) {
+        .grid { grid-template-columns: 1fr; }
+        .photo-row { grid-template-columns: 1fr; }
+        .photo-preview { max-width: 220px; }
+        .service-row { grid-template-columns: 28px minmax(0, 1fr); }
+        .service-row input:nth-of-type(2), .service-row .tools { grid-column: 2; }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="wrap">
+        <h1>Modifier le site</h1>
+        <div class="header-tools">
+            <a href="index.html" target="_blank" rel="noopener">Voir le site ↗</a>
+            <button type="button" id="logout" hidden>Se déconnecter</button>
+        </div>
+    </div>
+</header>
+
+<!-- ===== Supabase pas encore branché ===== -->
+<section class="login" id="notConfigured" hidden>
+    <div class="card">
+        <h2>Supabase n'est pas encore branché</h2>
+        <p style="margin:0">Il manque l'adresse du projet et la clé publique dans <strong>js/config.js</strong> (section « supabase »).</p>
+    </div>
+</section>
+
+<!-- ===== Connexion ===== -->
+<section class="login" id="login" hidden>
+    <form class="card" id="loginForm">
+        <h2>Connexion</h2>
+        <p>Connecte-toi pour modifier le site.</p>
+        <div class="field">
+            <label for="loginEmail">Courriel</label>
+            <input id="loginEmail" type="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+            <label for="loginPassword">Mot de passe</label>
+            <input id="loginPassword" type="password" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn-primary" id="loginButton">Se connecter</button>
+        <p id="loginError" role="alert"></p>
+    </form>
+</section>
+
+<main id="editor" hidden>
+<div class="wrap">
+
+    <section class="card">
+        <h2>Coordonnées</h2>
+        <p>Un champ laissé vide est simplement masqué sur le site.</p>
+        <div class="grid">
+            <div>
+                <label for="phone">Téléphone</label>
+                <input id="phone" type="tel" placeholder="819 555-1234" autocomplete="off">
+            </div>
+            <div>
+                <label for="email">Courriel <span class="hint">(reçoit les soumissions)</span></label>
+                <input id="email" type="email" placeholder="nom@exemple.com" autocomplete="off">
+            </div>
+            <div>
+                <label for="region">Région desservie</label>
+                <input id="region" type="text" placeholder="Sherbrooke et les environs" autocomplete="off">
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Services</h2>
+        <p>Le nom et une courte description. Les flèches changent l'ordre d'affichage.</p>
+        <div id="services"></div>
+        <button type="button" id="addService" style="margin-top:14px">+ Ajouter un service</button>
+    </section>
+
+    <section class="card">
+        <h2>Textes</h2>
+        <p>Les principaux textes du site.</p>
+        <div class="field">
+            <label for="heroLead">Phrase sous le grand titre</label>
+            <textarea id="heroLead" rows="2"></textarea>
+        </div>
+        <div class="field">
+            <label for="intro">Texte de bienvenue</label>
+            <textarea id="intro" rows="5"></textarea>
+        </div>
+        <div class="field">
+            <label for="about">Texte « À propos »</label>
+            <textarea id="about" rows="4"></textarea>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Photos</h2>
+        <p>Choisis une photo : elle est allégée puis envoyée. Clique ensuite sur Enregistrer pour l'afficher sur le site.</p>
+        <div class="photo-row" data-photo="hero" data-max="2000">
+            <div class="photo-preview"></div>
+            <div>
+                <label for="photoHero">Photo d'accueil <span class="hint">(horizontale, derrière le grand titre)</span></label>
+                <input id="photoHero" type="file" accept="image/jpeg,image/png,image/webp">
+                <button type="button" class="photo-remove">Revenir à la photo d'origine</button>
+            </div>
+        </div>
+        <div class="photo-row" data-photo="about" data-max="1400">
+            <div class="photo-preview"></div>
+            <div>
+                <label for="photoAbout">Photo « À propos » <span class="hint">(horizontale)</span></label>
+                <input id="photoAbout" type="file" accept="image/jpeg,image/png,image/webp">
+                <button type="button" class="photo-remove">Revenir à la photo d'origine</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Mot de passe</h2>
+        <p>Pour changer le mot de passe de ton compte (8 caractères ou plus).</p>
+        <div class="grid">
+            <div>
+                <label for="newPassword">Nouveau mot de passe</label>
+                <input id="newPassword" type="password" autocomplete="new-password">
+            </div>
+            <div>
+                <label for="newPasswordConfirm">Confirmer</label>
+                <input id="newPasswordConfirm" type="password" autocomplete="new-password">
+            </div>
+        </div>
+        <button type="button" id="changePassword" style="margin-top:14px">Changer le mot de passe</button>
+    </section>
+
+</div>
+</main>
+
+<div class="savebar" id="savebar" hidden>
+    <div class="wrap">
+        <button type="button" class="btn-primary" id="save">Enregistrer</button>
+        <span id="status" role="status"></span>
+    </div>
+</div>
+
+<script src="js/config.js"></script>
+<script>
+(function () {
+    const DEFAULTS = window.SITE || {};
+    const SB = DEFAULTS.supabase || {};
+    const SB_URL = String(SB.url || '').trim().replace(/\/+$/, '');
+    const SB_KEY = String(SB.key || '').trim();
+    const SESSION_KEY = 'adminSession';
+    const TEXT_KEYS = ['heroLead', 'intro', 'about'];
+    const FIELD_KEYS = ['phone', 'email', 'region'];
+    const $ = (id) => document.getElementById(id);
+    const status = $('status');
+    const list = $('services');
+    let services = [];
+    let session = null;
+
+    function setStatus(message, kind) {
+        status.textContent = message;
+        status.className = kind || '';
+    }
+
+    function markDirty() {
+        setStatus('Modifications non enregistrées.', '');
+    }
+
+    // =====================================================
+    // Connexion (Supabase Auth)
+    // =====================================================
+    function storeSession(data) {
+        session = data ? {
+            access_token: data.access_token,
+            refresh_token: data.refresh_token,
+            expires_at: Date.now() + (Number(data.expires_in) || 3600) * 1000
+        } : null;
+        try {
+            if (session) sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+            else sessionStorage.removeItem(SESSION_KEY);
+        } catch (e) { /* stockage indisponible : la session reste en mémoire */ }
+    }
+
+    function restoreSession() {
+        try {
+            const saved = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+            if (saved && saved.access_token && saved.refresh_token) session = saved;
+        } catch (e) { session = null; }
+    }
+
+    async function authRequest(path, body) {
+        const response = await fetch(SB_URL + '/auth/v1/' + path, {
+            method: 'POST',
+            headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+            const error = new Error(data.msg || data.error_description || data.message || 'Erreur ' + response.status);
+            error.status = response.status;
+            throw error;
+        }
+        return data;
+    }
+
+    // Jeton d'accès valide ; renouvelé automatiquement quand il arrive à échéance
+    async function accessToken() {
+        if (!session) throw Object.assign(new Error('Session expirée'), { status: 401 });
+        if (Date.now() > session.expires_at - 60000) {
+            try {
+                storeSession(await authRequest('token?grant_type=refresh_token', { refresh_token: session.refresh_token }));
+            } catch (e) {
+                storeSession(null);
+                throw Object.assign(new Error('Session expirée'), { status: 401 });
+            }
+        }
+        return session.access_token;
+    }
+
+    async function api(path, options) {
+        const token = await accessToken();
+        const response = await fetch(SB_URL + path, Object.assign({}, options, {
+            headers: Object.assign({
+                apikey: SB_KEY,
+                Authorization: 'Bearer ' + token,
+                'Content-Type': 'application/json'
+            }, (options && options.headers) || {})
+        }));
+        const data = await response.json().catch(() => null);
+        if (!response.ok) {
+            const error = new Error((data && (data.message || data.msg)) || 'Erreur ' + response.status);
+            error.status = response.status;
+            throw error;
+        }
+        return data;
+    }
+
+    function showLogin(message) {
+        $('editor').hidden = true;
+        $('savebar').hidden = true;
+        $('logout').hidden = true;
+        $('login').hidden = false;
+        $('loginError').textContent = message || '';
+    }
+
+    function handleError(error, fallback) {
+        if (error && error.status === 401) {
+            storeSession(null);
+            showLogin('Ta session a expiré. Reconnecte-toi.');
+            return;
+        }
+        setStatus(fallback + (error && error.message ? ' (' + error.message + ')' : ''), 'err');
+    }
+
+    $('loginForm').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const error = $('loginError');
+        error.textContent = '';
+        $('loginButton').disabled = true;
+        try {
+            storeSession(await authRequest('token?grant_type=password', {
+                email: $('loginEmail').value.trim(),
+                password: $('loginPassword').value
+            }));
+            $('loginPassword').value = '';
+            await openEditor();
+        } catch (e) {
+            storeSession(null);
+            error.textContent = (e.status === 400 || e.status === 401)
+                ? 'Courriel ou mot de passe incorrect.'
+                : 'Connexion impossible. Vérifie ta connexion Internet et réessaie.';
+        } finally {
+            $('loginButton').disabled = false;
+        }
+    });
+
+    $('logout').addEventListener('click', async () => {
+        try { await api('/auth/v1/logout', { method: 'POST' }); } catch (e) { /* on déconnecte quand même */ }
+        storeSession(null);
+        showLogin('');
+    });
+
+    // =====================================================
+    // Éditeur
+    // =====================================================
+    function fillForm(site) {
+        FIELD_KEYS.forEach((key) => { $(key).value = site[key] || ''; });
+        TEXT_KEYS.forEach((key) => { $(key).value = (site.texts && site.texts[key]) || ''; });
+        services = (Array.isArray(site.services) ? site.services : []).map((s) => ({
+            title: String((s && s.title) || ''),
+            text: String((s && s.text) || '')
+        }));
+        renderServices();
+        PHOTO_KEYS.forEach((key) => { images[key] = String((site.images && site.images[key]) || ''); });
+        renderPhotos();
+    }
+
+    // ---------- Photos (Supabase Storage) ----------
+    const PHOTO_KEYS = ['hero', 'about'];
+    const PHOTO_DEFAULTS = { hero: 'images/hero.jpg', about: 'images/chantier.jpg' };
+    const BUCKET = 'paul-site';
+    const images = { hero: '', about: '' };
+
+    function renderPhotos() {
+        document.querySelectorAll('.photo-row').forEach((row) => {
+            const key = row.dataset.photo;
+            const preview = row.querySelector('.photo-preview');
+            // Photo envoyée, sinon celle du dossier images/ (si elle existe)
+            preview.style.backgroundImage = images[key]
+                ? 'url("' + images[key] + '")'
+                : 'url("' + PHOTO_DEFAULTS[key] + '")';
+            row.querySelector('.photo-remove').hidden = !images[key];
+        });
+    }
+
+    // Réduit la photo (les photos de téléphone sont énormes) et la convertit en JPEG
+    async function shrink(file, maxSide) {
+        const bitmap = await createImageBitmap(file);
+        const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(bitmap.width * scale);
+        canvas.height = Math.round(bitmap.height * scale);
+        canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        if (bitmap.close) bitmap.close();
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.85));
+        if (!blob) throw new Error('conversion impossible');
+        return blob;
+    }
+
+    document.querySelectorAll('.photo-row').forEach((row) => {
+        const key = row.dataset.photo;
+        const input = row.querySelector('input[type="file"]');
+
+        input.addEventListener('change', async () => {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            input.disabled = true;
+            setStatus('Envoi de la photo…', '');
+            try {
+                let blob;
+                try {
+                    blob = await shrink(file, Number(row.dataset.max) || 1600);
+                } catch (e) {
+                    setStatus('Cette photo ne peut pas être lue. Utilise un fichier JPG ou PNG.', 'err');
+                    return;
+                }
+                const name = key + '-' + Date.now() + '.jpg';
+                await api('/storage/v1/object/' + BUCKET + '/' + name, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'image/jpeg', 'cache-control': 'max-age=31536000' },
+                    body: blob
+                });
+                images[key] = SB_URL + '/storage/v1/object/public/' + BUCKET + '/' + name;
+                renderPhotos();
+                setStatus('Photo envoyée. Clique sur Enregistrer pour l\'afficher sur le site.', '');
+            } catch (error) {
+                handleError(error, 'L\'envoi de la photo a échoué. Le fichier supabase/photos.sql a-t-il été lancé ?');
+            } finally {
+                input.disabled = false;
+                input.value = '';
+            }
+        });
+
+        row.querySelector('.photo-remove').addEventListener('click', () => {
+            images[key] = '';
+            renderPhotos();
+            markDirty();
+        });
+    });
+
+    async function openEditor() {
+        // On part du contenu en ligne ; s'il n'y a encore rien, du contenu de départ de js/config.js
+        const rows = await api('/rest/v1/paul_site_content?id=eq.1&select=data', { method: 'GET' });
+        const data = rows && rows[0] && rows[0].data;
+        const hasContent = data && typeof data === 'object' && Object.keys(data).length > 0;
+        fillForm(hasContent ? Object.assign({}, DEFAULTS, data) : DEFAULTS);
+
+        $('login').hidden = true;
+        $('editor').hidden = false;
+        $('savebar').hidden = false;
+        $('logout').hidden = false;
+        setStatus(
+            hasContent
+                ? 'Contenu en ligne chargé.'
+                : 'Rien n\'est encore enregistré en ligne : clique sur Enregistrer pour publier ce contenu.',
+            ''
+        );
+    }
+
+    function renderServices() {
+        list.textContent = '';
+        services.forEach((service, i) => {
+            const row = document.createElement('div');
+            row.className = 'service-row';
+
+            const num = document.createElement('span');
+            num.className = 'num';
+            num.textContent = String(i + 1).padStart(2, '0');
+
+            const title = document.createElement('input');
+            title.type = 'text';
+            title.placeholder = 'Nom du service';
+            title.value = service.title;
+            title.setAttribute('aria-label', 'Nom du service ' + (i + 1));
+            title.addEventListener('input', () => { service.title = title.value; markDirty(); });
+
+            const text = document.createElement('input');
+            text.type = 'text';
+            text.placeholder = 'Courte description';
+            text.value = service.text;
+            text.setAttribute('aria-label', 'Description du service ' + (i + 1));
+            text.addEventListener('input', () => { service.text = text.value; markDirty(); });
+
+            const tools = document.createElement('div');
+            tools.className = 'tools';
+            tools.append(
+                toolButton('↑', 'Monter', i === 0, () => move(i, -1)),
+                toolButton('↓', 'Descendre', i === services.length - 1, () => move(i, 1)),
+                toolButton('✕', 'Supprimer', false, () => {
+                    services.splice(i, 1);
+                    renderServices();
+                    markDirty();
+                })
+            );
+
+            row.append(num, title, text, tools);
+            list.append(row);
+        });
+    }
+
+    function toolButton(label, name, disabled, onClick) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        button.title = name;
+        button.setAttribute('aria-label', name);
+        button.disabled = disabled;
+        button.addEventListener('click', onClick);
+        return button;
+    }
+
+    function move(index, delta) {
+        const target = index + delta;
+        if (target < 0 || target >= services.length) return;
+        const moved = services.splice(index, 1)[0];
+        services.splice(target, 0, moved);
+        renderServices();
+        markDirty();
+    }
+
+    $('addService').addEventListener('click', () => {
+        services.push({ title: '', text: '' });
+        renderServices();
+        markDirty();
+        const inputs = list.querySelectorAll('.service-row:last-child input');
+        if (inputs[0]) inputs[0].focus();
+    });
+
+    FIELD_KEYS.concat(TEXT_KEYS).forEach((key) => $(key).addEventListener('input', markDirty));
+
+    // ---------- Enregistrement en ligne ----------
+    function collect() {
+        const data = {};
+        FIELD_KEYS.forEach((key) => { data[key] = $(key).value.trim(); });
+        data.services = services
+            .map((s) => ({ title: s.title.trim(), text: s.text.trim() }))
+            .filter((s) => s.title);
+        data.texts = {};
+        TEXT_KEYS.forEach((key) => { data.texts[key] = $(key).value.trim(); });
+        data.images = { hero: images.hero, about: images.about };
+        return data;
+    }
+
+    $('save').addEventListener('click', async () => {
+        const email = $('email').value.trim();
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            setStatus('Le courriel ne semble pas valide.', 'err');
+            $('email').focus();
+            return;
+        }
+
+        $('save').disabled = true;
+        setStatus('Enregistrement…', '');
+        try {
+            const rows = await api('/rest/v1/paul_site_content?id=eq.1', {
+                method: 'PATCH',
+                headers: { Prefer: 'return=representation' },
+                body: JSON.stringify({ data: collect(), updated_at: new Date().toISOString() })
+            });
+            if (Array.isArray(rows) && rows.length === 1) {
+                setStatus('Enregistré. Le site en ligne est à jour.', 'ok');
+            } else {
+                setStatus('Refusé : ce compte n\'a pas le droit de modifier le site.', 'err');
+            }
+        } catch (error) {
+            handleError(error, 'L\'enregistrement a échoué.');
+        } finally {
+            $('save').disabled = false;
+        }
+    });
+
+    // ---------- Changement de mot de passe ----------
+    $('changePassword').addEventListener('click', async () => {
+        const password = $('newPassword').value;
+        if (password.length < 8) {
+            setStatus('Le nouveau mot de passe doit avoir au moins 8 caractères.', 'err');
+            $('newPassword').focus();
+            return;
+        }
+        if (password !== $('newPasswordConfirm').value) {
+            setStatus('Les deux mots de passe ne sont pas identiques.', 'err');
+            $('newPasswordConfirm').focus();
+            return;
+        }
+        try {
+            await api('/auth/v1/user', { method: 'PUT', body: JSON.stringify({ password: password }) });
+            $('newPassword').value = '';
+            $('newPasswordConfirm').value = '';
+            setStatus('Mot de passe changé.', 'ok');
+        } catch (error) {
+            handleError(error, 'Le mot de passe n\'a pas pu être changé.');
+        }
+    });
+
+    // =====================================================
+    // Démarrage
+    // =====================================================
+    if (!SB_URL || !SB_KEY) {
+        $('notConfigured').hidden = false;
+        return;
+    }
+
+    restoreSession();
+    if (session) {
+        openEditor().catch(() => {
+            storeSession(null);
+            showLogin('');
+        });
+    } else {
+        showLogin('');
+    }
+})();
+</script>
+</body>
+</html>

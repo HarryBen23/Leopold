@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Excavation et Construction Paul</title>
+<meta name="description" content="Excavation et Construction Paul — entreprise spécialisée en excavation et construction résidentielle : excavation, aménagement paysager, drainage, drain de fondation, transport de vrac, murets et pavé, chemins forestiers.">
+<meta property="og:title" content="Excavation et Construction Paul">
+<meta property="og:description" content="Excavation et construction résidentielle : excavation, aménagement paysager, drainage, transport de vrac, murets et pavé.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<meta property="og:locale" content="fr_CA">
+<script>
+// Active les animations ; si js/main.js ne se charge pas, on les annule pour que le contenu reste visible.
+document.documentElement.classList.add('js');
+setTimeout(function () {
+    if (!window.siteReady) document.documentElement.classList.remove('js');
+}, 2500);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header" id="header">
+    <a href="#accueil" class="logo" aria-label="Excavation et Construction Paul — accueil">
+        <span class="logo-small">Excavation et Construction</span>
+        <span class="logo-big">Paul</span>
+    </a>
+
+    <div class="header-right">
+        <p class="header-phone" data-needs="phone">
+            <span>Téléphone :</span>
+            <a data-site="phone"></a>
+        </p>
+
+        <nav id="nav" aria-label="Navigation principale">
+            <a href="#accueil">Accueil</a>
+            <a href="#services">Services</a>
+            <a href="#apropos">À propos</a>
+            <a href="#contact" class="btn btn-accent nav-cta">Soumission</a>
+        </nav>
+    </div>
+
+    <button id="menuToggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+    </button>
+</header>
+
+<main>
+
+<!-- ===== Hero =====
+     Pour mettre une vraie photo : dépose-la dans images/hero.jpg.
+     Tant que le fichier n'existe pas, le fond dessiné ci-dessous s'affiche. -->
+<section class="hero" id="accueil">
+    <svg class="hero-terrain" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+        <path class="t1" d="M0 190 L180 150 L360 200 L560 120 L760 180 L940 110 L1140 170 L1300 130 L1440 160 L1440 320 L0 320 Z"/>
+        <path class="t2" d="M0 240 L220 200 L420 250 L640 190 L860 245 L1080 195 L1280 240 L1440 210 L1440 320 L0 320 Z"/>
+        <path class="t3" d="M0 290 L260 262 L520 296 L800 258 L1060 292 L1300 266 L1440 284 L1440 320 L0 320 Z"/>
+    </svg>
+
+    <div class="hero-content">
+        <p class="hero-kicker">Projets résidentiels<span data-needs="region">· <span data-site="region"></span></span></p>
+        <h1>Excavation et construction, <span>faites avec précision</span></h1>
+        <p class="hero-lead" data-text="heroLead">Excavation, drainage, aménagement paysager et transport de vrac, du premier coup de pelle à la finition.</p>
+        <div class="hero-actions">
+            <a href="#contact" class="btn btn-accent">Obtenir ma soumission</a>
+            <a href="#services" class="btn btn-outline">Voir nos services</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Intro ===== -->
+<section class="intro reveal">
+    <p data-text="intro">Bienvenue chez <strong>Excavation et Construction Paul</strong>, une entreprise spécialisée en excavation et construction. Nous offrons des services fiables et de qualité pour les projets résidentiels. Grâce à notre équipement performant et notre souci du détail, nous réalisons chaque projet avec efficacité, précision et professionnalisme.</p>
+</section>
+
+<!-- ===== Services ===== -->
+<section class="services" id="services">
+    <div class="container">
+        <div class="section-head reveal">
+            <p class="kicker">Nos services</p>
+            <h2>Prêts à relever vos défis</h2>
+            <p>Que ce soit pour un petit ou un grand projet, nous sommes équipés pour le réaliser.</p>
+        </div>
+
+        <!-- La liste affichée vient de js/config.js (modifiable avec admin.html).
+             Celle-ci sert de secours si le JavaScript est désactivé. -->
+        <ol class="service-grid" id="serviceGrid">
+            <li class="service-card reveal">
+                <span class="service-num">01</span>
+                <h3>Excavation</h3>
+                <p>Creusage et travaux d'excavation pour vos projets résidentiels.</p>
+            </li>
+            <li class="service-card reveal">
+                <span class="service-num">02</span>
+                <h3>Aménagement paysager</h3>
+                <p>Mise en forme, nivellement et finition de votre terrain.</p>
+            </li>
+            <li class="service-card reveal">
+                <span class="service-num">03</span>
+                <h3>Drainage</h3>
+                <p>Travaux de drainage pour protéger votre terrain et votre bâtiment.</p>
+            </li>
+            <li class="service-card reveal">
+                <span class="service-num">04</span>
+                <h3>Drain de fondation</h3>
+                <p>Installation et remplacement de drains de fondation.</p>
+            </li>
+            <li class="service-card reveal">
+                <span class="service-num">05</span>
+                <h3>Transport de vrac</h3>
+                <p>Livraison de terre, de sable, de gravier et de pierre.</p>
+            </li>
+            <li class="service-card reveal">
+                <span class="service-num">06</span>
+                <h3>Murets et pavé</h3>
+                <p>Construction de murets et pose de pavé.</p>
+            </li>
+            <li class="service-card reveal">
+                <span class="service-num">07</span>
+                <h3>Chemins forestiers</h3>
+                <p>Construction de chemins d'accès en milieu boisé.</p>
+            </li>
+        </ol>
+    </div>
+</section>
+
+<!-- ===== À propos ===== -->
+<section class="about" id="apropos">
+    <div class="container about-grid">
+        <!-- Pour mettre une vraie photo : dépose-la dans images/chantier.jpg -->
+        <div class="about-media reveal" role="img" aria-label="Pelle mécanique au travail sur un terrain boisé">
+            <span class="about-media-badge">Travail<br>durable</span>
+        </div>
+
+        <div class="about-text reveal">
+            <p class="kicker">À propos</p>
+            <h2>Un service honnête et personnalisé</h2>
+            <p data-text="about">Notre priorité est de fournir un travail durable tout en offrant un service honnête et personnalisé à chacun de nos clients. Chaque terrain est différent : nous prenons le temps de bien comprendre votre projet avant de commencer les travaux.</p>
+            <ul class="check-list">
+                <li>Soumission gratuite</li>
+                <li>Équipement performant</li>
+                <li>Petits et grands projets</li>
+            </ul>
+            <a href="#contact" class="btn btn-dark">Parlez-nous de votre projet</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== Engagement ===== -->
+<section class="pledge">
+    <div class="container reveal">
+        <h2>La qualité avant tout</h2>
+        <p>Chez Excavation et Construction Paul, la qualité du travail et la satisfaction du client passent avant tout.</p>
+    </div>
+</section>
+
+<!-- ===== Bandeau téléphone ===== -->
+<section class="call-band">
+    <div class="container">
+        <p>N'hésitez pas à nous contacter !</p>
+        <a class="call-band-phone" data-site="phone" data-needs="phone"></a>
+        <a href="#contact" class="btn btn-dark">Demander une soumission</a>
+    </div>
+</section>
+
+<!-- ===== Contact / soumission ===== -->
+<section class="contact" id="contact">
+    <div class="container contact-grid">
+        <div class="contact-info reveal">
+            <p class="kicker">Soumission gratuite</p>
+            <h2>Parlons de votre projet</h2>
+            <p>Décrivez-nous vos travaux et nous vous répondrons dans les meilleurs délais.</p>
+
+            <ul class="contact-list">
+                <li data-needs="phone">
+                    <span>Téléphone</span>
+                    <a data-site="phone"></a>
+                </li>
+                <li data-needs="email">
+                    <span>Courriel</span>
+                    <a data-site="email"></a>
+                </li>
+                <li data-needs="region">
+                    <span>Région desservie</span>
+                    <strong data-site="region"></strong>
+                </li>
+            </ul>
+        </div>
+
+        <div class="contact-form-card reveal">
+            <form id="quoteForm" method="POST" hidden>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Nom *</label>
+                        <input type="text" id="name" name="Nom" required autocomplete="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Téléphone *</label>
+                        <input type="tel" id="phone" name="Téléphone" required autocomplete="tel">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Courriel</label>
+                        <input type="email" id="email" name="email" autocomplete="email">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Type de travaux *</label>
+                        <select id="service" name="Type de travaux" required>
+                            <option value="">Choisir…</option>
+                            <option>Excavation</option>
+                            <option>Aménagement paysager</option>
+                            <option>Drainage</option>
+                            <option>Drain de fondation</option>
+                            <option>Transport de vrac</option>
+                            <option>Murets et pavé</option>
+                            <option>Chemins forestiers</option>
+                            <option>Autre</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Décrivez votre projet *</label>
+                    <textarea id="message" name="Message" rows="5" required></textarea>
+                </div>
+
+                <!-- Champ piège anti-robots : doit rester vide -->
+                <input type="text" name="_honey" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <input type="hidden" name="_subject" value="Demande de soumission — site web">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_next" id="formNext">
+
+                <button type="submit" class="btn btn-accent btn-block">Envoyer ma demande</button>
+            </form>
+
+            <p id="formThanks" class="form-note form-note-ok" hidden>Merci ! Votre demande a bien été envoyée. Nous vous répondrons dans les meilleurs délais.</p>
+            <p id="formPending" class="form-note">Le formulaire de soumission sera bientôt disponible.<span data-needs="phone"> D'ici là, appelez-nous au <a data-site="phone"></a>.</span></p>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div>
+            <p class="logo logo-footer">
+                <span class="logo-small">Excavation et Construction</span>
+                <span class="logo-big">Paul</span>
+            </p>
+            <p class="footer-tag">Excavation et construction résidentielle.</p>
+        </div>
+
+        <div>
+            <h3>Services</h3>
+            <ul id="footerServices">
+                <li>Excavation</li>
+                <li>Aménagement paysager</li>
+                <li>Drainage</li>
+                <li>Drain de fondation</li>
+                <li>Transport de vrac</li>
+                <li>Murets et pavé</li>
+                <li>Chemins forestiers</li>
+            </ul>
+        </div>
+
+        <div>
+            <h3>Contact</h3>
+            <ul>
+                <li data-needs="phone"><a data-site="phone"></a></li>
+                <li data-needs="email"><a data-site="email"></a></li>
+                <li data-needs="region"><span data-site="region"></span></li>
+                <li><a href="#contact">Demander une soumission</a></li>
+            </ul>
+        </div>
+    </div>
+    <p class="footer-copy">© <span id="year">2026</span> Excavation et Construction Paul. Tous droits réservés.</p>
+</footer>
+
+<!-- Barre d'appel fixe sur mobile (affichée seulement si un téléphone est configuré) -->
+<div class="mobile-bar" data-needs="phone">
+    <a class="btn btn-accent" data-site-href="phone">Appeler</a>
+    <a class="btn btn-outline" href="#contact">Soumission</a>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
